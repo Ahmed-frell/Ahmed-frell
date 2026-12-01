@@ -1,0 +1,1079 @@
+{
+ "segments": [
+  {
+   "src": "src/IMG_3170.mp4",
+   "in": 1.05,
+   "out": 24.15
+  },
+  {
+   "src": "src/IMG_3170.mp4",
+   "in": 25.55,
+   "out": 26.35
+  },
+  {
+   "src": "src/IMG_3181.mp4",
+   "in": 0.0,
+   "out": 20.25
+  },
+  {
+   "src": "src/IMG_3181.mp4",
+   "in": 20.95,
+   "out": 24.6
+  }
+ ],
+ "size": [
+  1080,
+  566
+ ],
+ "fps": 30,
+ "hdr_tonemap": false,
+ "grade": "natural_lowkey",
+ "voice_fx": "clean",
+ "_comment": "JOIN GID 'sales done right' clip from IMG_3170 (talk) + IMG_3181 (customer demo). Cuts: 3170 1.05-24.15 | 25.55-26.35 ('I will show you'; 'Uh' and 'Liquid. Okay.' + walk-away removed) | 3181 0-20.25 | 20.95-24.6 (1.2 s gap tightened, stray word after 'Join GID' removed). Word times: sherpa-onnx ASR. Same treatment as the objection video: natural_lowkey grade, blue #0000FF key words behind the speaker, B&W on the negative part, no HUD, no duplicate white words, text SFX, EL CONTROL from 0:45, JOIN logo ending. Dialogue cleaned with voice_fx 'clean'.",
+ "out": "join_gid_sales_done_right_1080x566.mp4",
+ "handle": "@joingid",
+ "title": "JOIN GID",
+ "accent": [
+  0,
+  0,
+  255
+ ],
+ "matte_dir": "work/matte",
+ "letterbox_open": {
+  "dur": 1.1
+ },
+ "hud": {
+  "enabled": false
+ },
+ "title_card": null,
+ "end_clip": {
+  "src": "join-cid-logo-end.mp4",
+  "fit": "contain"
+ },
+ "auto_tail_sfx": true,
+ "music": {
+  "src": "el_control.mp3",
+  "start": 45.0,
+  "gain_db": -9,
+  "duck_db": 12,
+  "fade_in": 0.5,
+  "fade_out": 3.0
+ },
+ "events": [
+  {
+   "type": "zoom",
+   "t": 0,
+   "end": 3.7,
+   "to": 1.06,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 0.1,
+   "end": 1.39,
+   "x": 0.03,
+   "y": 0.55,
+   "words": [
+    [
+     "You",
+     0.19
+    ],
+    [
+     "know",
+     1.11
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "BIGGEST PROBLEM",
+   "t": 1.39,
+   "end": 3.7
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 1.4,
+   "end": 3.7,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "the biggest",
+     1.39
+    ],
+    [
+     "problem",
+     2.15
+    ],
+    [
+     "in our country?",
+     2.55
+    ]
+   ]
+  },
+  {
+   "type": "bw",
+   "t": 3.7,
+   "end": 17.97,
+   "fade_in": 0.3,
+   "fade_out": 0.15,
+   "contrast": 1.15
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 3.7,
+   "end": 5.0,
+   "x": 0.03,
+   "y": 0.55,
+   "words": [
+    [
+     "People",
+     3.75
+    ],
+    [
+     "see",
+     4.35
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "SALESPEOPLE",
+   "t": 5.0,
+   "end": 5.95
+  },
+  {
+   "type": "zoom",
+   "t": 5.0,
+   "end": 5.95,
+   "to": 1.06,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "red_word",
+   "text": "LEECHES",
+   "t": 5.95,
+   "end": 6.85
+  },
+  {
+   "type": "zoom",
+   "t": 5.95,
+   "end": 6.85,
+   "to": 1.14,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.06,
+   "ramp": 0.15
+  },
+  {
+   "type": "shake",
+   "t": 5.95,
+   "end": 6.3,
+   "px": 8
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 5.96,
+   "end": 6.85,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "like",
+     5.96
+    ],
+    [
+     "leeches,",
+     6.19
+    ]
+   ]
+  },
+  {
+   "type": "zoom",
+   "t": 6.85,
+   "end": 8.8,
+   "to": 1.04,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0
+  },
+  {
+   "type": "stack",
+   "t": 6.85,
+   "end": 8.8,
+   "x": 0.04,
+   "y": 0.12,
+   "size": 0.06,
+   "line_gap": 1.25,
+   "shadow": true,
+   "lines": [
+    [
+     [
+      "\"Here",
+      "script",
+      6.87
+     ],
+     [
+      "he comes",
+      "caps",
+      7.27
+     ]
+    ],
+    [
+     [
+      "to take",
+      "script",
+      7.75
+     ],
+     [
+      "my money.\"",
+      "caps",
+      8.07
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 8.8,
+   "end": 10.4,
+   "x": 0.03,
+   "y": 0.55,
+   "words": [
+    [
+     "And",
+     8.83
+    ],
+    [
+     "most",
+     9.19
+    ],
+    [
+     "sales,",
+     9.83
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "90%",
+   "t": 10.4,
+   "end": 11.15
+  },
+  {
+   "type": "zoom",
+   "t": 10.4,
+   "end": 11.15,
+   "to": 1.1,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 10.42,
+   "end": 11.15,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "90%",
+     10.47
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 11.15,
+   "end": 12.5,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "of salespeople",
+     11.15
+    ],
+    [
+     "also have",
+     12.19
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "SAME PROBLEM",
+   "t": 12.5,
+   "end": 13.95
+  },
+  {
+   "type": "zoom",
+   "t": 12.5,
+   "end": 13.95,
+   "to": 1.06,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 12.5,
+   "end": 13.95,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "the same",
+     12.55
+    ],
+    [
+     "problem.",
+     13.11
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 13.95,
+   "end": 16.3,
+   "x": 0.03,
+   "y": 0.55,
+   "words": [
+    [
+     "They",
+     13.99
+    ],
+    [
+     "always",
+     14.55
+    ],
+    [
+     "feel",
+     15.27
+    ],
+    [
+     "like",
+     15.79
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "TAKING MONEY",
+   "t": 16.3,
+   "end": 17.95
+  },
+  {
+   "type": "zoom",
+   "t": 16.3,
+   "end": 17.95,
+   "to": 1.1,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "shake",
+   "t": 16.3,
+   "end": 16.6,
+   "px": 6
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 16.31,
+   "end": 17.95,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "taking",
+     16.31
+    ],
+    [
+     "money",
+     16.63
+    ],
+    [
+     "from someone.",
+     16.95
+    ]
+   ]
+  },
+  {
+   "type": "flash",
+   "t": 17.97,
+   "end": 18.25,
+   "peak": 0.85
+  },
+  {
+   "type": "zoom",
+   "t": 17.97,
+   "end": 20.4,
+   "to": 1.0,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.08,
+   "ramp": 0.3
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 17.97,
+   "end": 18.67,
+   "x": 0.03,
+   "y": 0.55,
+   "words": [
+    [
+     "But",
+     17.99
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "SALES DONE RIGHT",
+   "t": 18.67,
+   "end": 20.39
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 18.67,
+   "end": 20.39,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "sales",
+     18.67
+    ],
+    [
+     "done",
+     19.39
+    ],
+    [
+     "right",
+     19.75
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 20.39,
+   "end": 21.39,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "is the most",
+     20.39
+    ]
+   ]
+  },
+  {
+   "type": "script_word",
+   "text": "incredible",
+   "t": 21.39,
+   "end": 22.5,
+   "x": 0.78,
+   "y": 0.55,
+   "size": 0.28
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 22.15,
+   "end": 23.1,
+   "x": 0.66,
+   "y": 0.3,
+   "words": [
+    [
+     "thing on the earth.",
+     22.15
+    ]
+   ]
+  },
+  {
+   "type": "zoom",
+   "t": 20.4,
+   "end": 23.1,
+   "to": 1.05,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.0
+  },
+  {
+   "type": "red_word",
+   "text": "I WILL SHOW YOU",
+   "t": 23.1,
+   "end": 23.9
+  },
+  {
+   "type": "zoom",
+   "t": 23.1,
+   "end": 23.9,
+   "to": 1.18,
+   "cx": 0.5,
+   "cy": 0.32,
+   "from": 1.12,
+   "ramp": 0.15
+  },
+  {
+   "type": "flash",
+   "t": 23.9,
+   "end": 24.15,
+   "peak": 0.9
+  },
+  {
+   "type": "shake",
+   "t": 23.9,
+   "end": 24.25,
+   "px": 10
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 23.9,
+   "end": 25.5,
+   "x": 0.03,
+   "y": 0.6,
+   "words": [
+    [
+     "Okay,",
+     23.92
+    ],
+    [
+     "for that 50,",
+     24.7
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 25.5,
+   "end": 26.34,
+   "x": 0.04,
+   "y": 0.3,
+   "words": [
+    [
+     "I want you",
+     25.5
+    ],
+    [
+     "to buy",
+     26.02
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "MY SERVICE",
+   "t": 26.34,
+   "end": 27.98
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 26.34,
+   "end": 27.98,
+   "x": 0.04,
+   "y": 0.3,
+   "words": [
+    [
+     "my service,",
+     26.34
+    ],
+    [
+     "and in the service",
+     27.02
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "200 RUPEES",
+   "t": 27.98,
+   "end": 28.6
+  },
+  {
+   "type": "zoom",
+   "t": 27.98,
+   "end": 28.6,
+   "to": 1.08,
+   "cx": 0.53,
+   "cy": 0.42,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 28.6,
+   "end": 31.8,
+   "x": 0.03,
+   "y": 0.62,
+   "words": [
+    [
+     "okay?",
+     28.6
+    ],
+    [
+     "Are you",
+     28.9
+    ],
+    [
+     "okay",
+     29.3
+    ],
+    [
+     "for it?",
+     29.6
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "SMILE",
+   "t": 32.42,
+   "end": 33.1
+  },
+  {
+   "type": "zoom",
+   "t": 31.8,
+   "end": 33.1,
+   "to": 1.12,
+   "cx": 0.62,
+   "cy": 0.62,
+   "from": 1.0,
+   "ramp": 0.6
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 31.8,
+   "end": 32.42,
+   "x": 0.03,
+   "y": 0.62,
+   "words": [
+    [
+     "Look",
+     31.82
+    ],
+    [
+     "at his",
+     32.02
+    ]
+   ]
+  },
+  {
+   "type": "script_word",
+   "text": "that's sales.",
+   "t": 33.1,
+   "end": 34.3,
+   "x": 0.24,
+   "y": 0.5,
+   "size": 0.26
+  },
+  {
+   "type": "zoom",
+   "t": 34.3,
+   "end": 42.38,
+   "to": 1.08,
+   "cx": 0.53,
+   "cy": 0.42,
+   "from": 1.0
+  },
+  {
+   "type": "stack",
+   "t": 34.3,
+   "end": 42.38,
+   "x": 0.04,
+   "y": 0.1,
+   "size": 0.055,
+   "line_gap": 1.25,
+   "shadow": true,
+   "lines": [
+    [
+     [
+      "So when",
+      "script",
+      34.3
+     ],
+     [
+      "the customer",
+      "caps",
+      34.9
+     ]
+    ],
+    [
+     [
+      "feels",
+      "script",
+      35.74
+     ],
+     [
+      "the money",
+      "caps",
+      36.86
+     ]
+    ],
+    [
+     [
+      "they give is",
+      "script",
+      37.86
+     ]
+    ],
+    [
+     [
+      "less worth",
+      "caps",
+      38.86,
+      0.02
+     ]
+    ],
+    [
+     [
+      "than",
+      "script",
+      40.22
+     ],
+     [
+      "the service",
+      "caps",
+      40.38
+     ]
+    ],
+    [
+     [
+      "you",
+      "script",
+      41.06
+     ],
+     [
+      "provide.",
+      "caps",
+      41.22
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 42.38,
+   "end": 43.42,
+   "x": 0.04,
+   "y": 0.3,
+   "words": [
+    [
+     "Sales",
+     42.38
+    ],
+    [
+     "isn't",
+     43.02
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "TAKING MONEY",
+   "t": 43.42,
+   "end": 44.15
+  },
+  {
+   "type": "zoom",
+   "t": 43.42,
+   "end": 44.15,
+   "to": 1.1,
+   "cx": 0.53,
+   "cy": 0.42,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "shake",
+   "t": 43.42,
+   "end": 43.7,
+   "px": 6
+  },
+  {
+   "type": "zoom",
+   "t": 44.15,
+   "end": 45.96,
+   "to": 1.0,
+   "cx": 0.53,
+   "cy": 0.42,
+   "from": 1.06,
+   "ramp": 0.2
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 44.15,
+   "end": 45.96,
+   "x": 0.03,
+   "y": 0.62,
+   "words": [
+    [
+     "It's",
+     44.24
+    ],
+    [
+     "about",
+     44.96
+    ],
+    [
+     "providing",
+     45.4
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "VALUE",
+   "t": 45.96,
+   "end": 46.96
+  },
+  {
+   "type": "zoom",
+   "t": 45.96,
+   "end": 46.96,
+   "to": 1.1,
+   "cx": 0.53,
+   "cy": 0.42,
+   "from": 1.0,
+   "ramp": 0.15
+  },
+  {
+   "type": "flash",
+   "t": 46.96,
+   "end": 47.2,
+   "peak": 0.9
+  },
+  {
+   "type": "shake",
+   "t": 46.96,
+   "end": 47.3,
+   "px": 10
+  },
+  {
+   "type": "red_word",
+   "text": "JOIN GID",
+   "t": 46.96,
+   "end": 47.85
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "t": 1.39,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 3.8000000000000003,
+   "gain_db": -18
+  },
+  {
+   "kind": "whoosh",
+   "t": 5.0,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 5.95,
+   "gain_db": -14
+  },
+  {
+   "kind": "pop",
+   "t": 6.87,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 7.27,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 7.75,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 8.07,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 10.4,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 12.5,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 16.3,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 17.97,
+   "gain_db": -9
+  },
+  {
+   "kind": "whoosh",
+   "t": 18.67,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 21.39,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 23.1,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 23.9,
+   "gain_db": -9
+  },
+  {
+   "kind": "whoosh",
+   "t": 26.34,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 27.98,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 32.42,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 33.1,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 34.3,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 34.9,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 35.74,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 36.86,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 37.86,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 38.86,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 40.22,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 40.38,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 41.06,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 41.22,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 43.42,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 45.96,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 46.96,
+   "gain_db": -9
+  },
+  {
+   "kind": "whoosh",
+   "t": 46.96,
+   "gain_db": -14
+  }
+ ]
+}

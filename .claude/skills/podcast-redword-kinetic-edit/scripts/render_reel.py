@@ -169,6 +169,11 @@ GRADES = {
 def build_aroll(cfg, base, W, H, fps):
     out = os.path.join(base, cfg.get('work_dir', 'work'), 'aroll.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
     segs = cfg['segments']; args = []; fc = []
+    # Dialogue clarity. Phone takes here are already quiet (room noise about -63 dB, SNR about 44 dB), and denoise or compression
+    # only lifted the room. So: rumble cut, a little less boom, a presence lift, softened hiss band. Loudness is set at the end.
+    VOICE = {'clean': 'highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.0:g=2.5,equalizer=f=8000:t=q:w=1.5:g=-1,'}
+    vfx = cfg.get('voice_fx') or ''
+    vfx = VOICE.get(vfx, vfx + ',' if vfx and not vfx.endswith(',') else vfx)
     grade = cfg.get('grade') or ''
     grade = (',' + GRADES.get(grade, grade)) if grade else ''
     # iPhone HDR (HLG, bt2020 10-bit) must be tonemapped to SDR bt709 first or it looks washed out/grey
@@ -179,7 +184,7 @@ def build_aroll(cfg, base, W, H, fps):
         hold = max(0.0, s.get('video_in', s['in']) - s['in'])  # skip an in-camera move: video starts later, first good frame held
         hv = f"trim=start={hold:.3f},setpts=PTS-STARTPTS,tpad=start_duration={hold:.3f}:start_mode=clone," if hold else ''
         fc.append(f"[{i}:v]{hv}{tm}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={fps},setsar=1{grade}[v{i}];"
-                  f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}];")
+                  f"[{i}:a]aresample=48000,{vfx}aformat=channel_layouts=stereo[a{i}];")
     fc.append(''.join(f'[v{i}][a{i}]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=1[v][a]')
     run(['ffmpeg', '-y', '-v', 'error', *args, '-filter_complex', ''.join(fc), '-map', '[v]', '-map', '[a]',
          '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-c:a', 'pcm_s16le', out.replace('.mp4', '.mov')])
