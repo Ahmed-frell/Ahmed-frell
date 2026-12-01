@@ -29,14 +29,14 @@
  "hdr_tonemap": false,
  "grade": "natural_lowkey",
  "voice_fx": "clean",
- "_comment": "JOIN GID 'sales done right' clip from IMG_3170 (talk) + IMG_3181 (customer demo). Cuts: 3170 1.05-24.15 | 25.55-26.35 ('I will show you'; 'Uh' and 'Liquid. Okay.' + walk-away removed) | 3181 0-20.25 | 20.95-24.6 (1.2 s gap tightened, stray word after 'Join GID' removed). Word times: sherpa-onnx ASR. Same treatment as the objection video: natural_lowkey grade, blue #0000FF key words behind the speaker, B&W on the negative part, no HUD, no duplicate white words, text SFX, EL CONTROL from 0:45, JOIN logo ending. Dialogue cleaned with voice_fx 'clean'.",
+ "_comment": "JOIN GID 'sales done right' clip from IMG_3170 (talk) + IMG_3181 (customer demo). Cuts: 3170 1.05-24.15 | 25.55-26.35 ('I will show you'; 'Uh' and 'Liquid. Okay.' + walk-away removed) | 3181 0-20.25 | 20.95-24.6 (1.2 s gap tightened, stray word after 'Join GID' removed). Word times: sherpa-onnx ASR. Same treatment as the objection video: natural_lowkey grade, blue #0000FF key words behind the speaker, B&W on the negative part, no HUD, no duplicate white words, text SFX, EL CONTROL from 0:45, JOIN logo ending. Dialogue cleaned with voice_fx 'clean'. Music now: audio from the user's VID_20261201_032032_481 (45 s), its 40 s hit placed on the logo cut, so it comes in at 7.8 s.",
  "out": "join_gid_sales_done_right_1080x566.mp4",
  "handle": "@joingid",
  "title": "JOIN GID",
  "accent": [
-  0,
-  0,
-  255
+  26,
+  36,
+  33
  ],
  "matte_dir": "work/matte",
  "letterbox_open": {
@@ -52,12 +52,12 @@
  },
  "auto_tail_sfx": true,
  "music": {
-  "src": "el_control.mp3",
-  "start": 45.0,
+  "src": "bgm_new.wav",
+  "start": -7.829999999999998,
   "gain_db": -9,
   "duck_db": 12,
-  "fade_in": 0.5,
-  "fade_out": 3.0
+  "fade_in": 1.5,
+  "fade_out": 2.5
  },
  "events": [
   {
