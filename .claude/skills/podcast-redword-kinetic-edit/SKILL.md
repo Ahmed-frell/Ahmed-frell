@@ -58,6 +58,9 @@ Read first:
    - `bw`: `{t, end, fade_in, fade_out, contrast}` turns the footage black and white for a section (e.g. while the speaker lists customer
      excuses). Text stays in colour. Put a soft whoosh on the way in and out.
    - Grade `natural_lowkey`: soft, low-contrast, natural skin, dim room (matched to a user still). Use it when the user wants less contrast.
+   - `red_word` with `"front": true` draws in front of the speaker. Use it when a close-up speaker would hide most of the word.
+   - Dialogue: `"voice_fx": "clean"` applies a light clarity EQ. Measure the noise floor first, because denoise or compression made
+     already-clean phone audio worse. Final pass: `volume` + `alimiter=limit=0.8`, and check the true peak stays at or below −1 dBFS.
    - `sfx`: extra cues `{kind: whoosh_impact|sub_boom|tick, t, gain_db}`. The tail cues are added automatically.
 5. **Matte (for text behind the speaker):** run `scripts/fg_matte.py u2net_human_seg.onnx work/aroll.mov work/matte 30 5.9-11.6 ...`
    over the red-word and behind-caption spans, then set `"matte_dir": "work/matte"`. Without a matte, red words render in front.

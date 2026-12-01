@@ -873,7 +873,8 @@
    "type": "red_word",
    "text": "VALUE",
    "t": 45.96,
-   "end": 46.96
+   "end": 46.96,
+   "front": true
   },
   {
    "type": "zoom",
@@ -901,7 +902,8 @@
    "type": "red_word",
    "text": "JOIN GID",
    "t": 46.96,
-   "end": 47.85
+   "end": 47.85,
+   "front": true
   }
  ],
  "sfx": [

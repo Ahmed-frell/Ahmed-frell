@@ -251,6 +251,8 @@ class Composer:
         imr = im if s == 1 else im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
         olr = ol if s == 1 else ol.resize(imr.size, Image.LANCZOS)
         x = (W - imr.width) / 2 + e.get('dx', 0) * W; y = e.get('y', 0.02) * H - (imr.height - im.height) / 2
+        if e.get('front'):  # speaker fills the frame (close-up): keep the word readable in front instead of behind
+            return ('front', imr, x, y), None
         return ('behind', imr, x, y), (olr, x, y)
 
     def script_word(self, e, t):
