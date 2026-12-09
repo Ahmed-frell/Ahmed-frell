@@ -96,3 +96,10 @@ Keep the grammar. Red words go to ~30 % H, and the stack starts at y 0.12. Side 
 - In the reference, the loud "hit" at its title card is the song itself (song 24.1 s = reference 12.5 s for "São Paulo"). Place the song so that
   point lands on the cut into the closing logo. Under speech it stays ducked.
 - loudnorm single pass can land about 2 LU low. Check with ebur128 and add a `volume` + `alimiter` pass to reach −14 LUFS.
+
+## Lesson (2026-12-09): the matte is only a shape
+Until this fix, `render_reel.py` pasted the matte PNG's own pixels over the frame. Those PNGs hold the footage as it was when the matte
+was cut, so any later grade, `palette` or `bw` change never reached the speaker. Now the matte is used as alpha only and the speaker
+comes from the current frame. QA: measure skin hue and saturation and a B&W section on the RENDERED file, not on a test still.
+Reference low-key skin (user still): grade `lowkey_neutral` plus palette `{bg_sat 0.28, skin_sat 0.33, skin_hue_shift −19, skin_soften 0.04,
+skin_gain 0.9, skin_hl 0.7, skin_hi 40}`. Output skin is hue ~3°, saturation ~0.30, against the reference's 5° and 0.30.

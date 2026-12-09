@@ -162,6 +162,8 @@ GRADES = {
     # Neutral soft filmic tone, no colour shift. Pair it with the Python 'palette' (minimal colour, skin protected).
     'soft_filmic': "eq=contrast=0.95:gamma=0.97,curves=all='0/0.04 0.25/0.23 0.7/0.69 1/0.95',vignette=PI/4.5",
     # Lower-contrast version for a soft, matte face (user reference 2026-12-09): lifted blacks, gentle mids, rolled highlights.
+    # Darker low-key version (user still 2026-12-09, round 2): lower exposure, deep but soft blacks, neutral.
+    'lowkey_neutral': "eq=contrast=0.94:brightness=-0.05:gamma=0.92:saturation=0.9,curves=all='0/0.02 0.25/0.19 0.7/0.6 1/0.86',vignette=PI/3.8",
     'soft_skin': "eq=contrast=0.92:gamma=1.0,curves=all='0/0.03 0.25/0.245 0.7/0.70 1/0.95',vignette=PI/4.5",
     # Same warm look, one stop lighter: for wide or dimmer takes where reference_moody crushes the speaker.
     'reference_moody_light': "eq=contrast=1.08:saturation=1.05:gamma=1.0,"
@@ -196,7 +198,7 @@ def build_aroll(cfg, base, W, H, fps):
 
 
 def minimal_palette(rgb, bg_sat=0.35, skin_sat=0.8, skin_hue_shift=-6.0, skin_lo=5.0, skin_hi=45.0, skin_soften=0.0,
-                    skin_lift=0.0):
+                    skin_lift=0.0, skin_gain=1.0, skin_hl=1.0):
     """Muted 'minimal colour' look that protects skin: every hue is desaturated to bg_sat, skin hues (about 5-45 deg) keep
     skin_sat and are nudged skin_hue_shift degrees (negative = from orange toward rose). Smooth 10-degree feather."""
     x = rgb.astype(np.float32) / 255.0
@@ -207,7 +209,12 @@ def minimal_palette(rgb, bg_sat=0.35, skin_sat=0.8, skin_hue_shift=-6.0, skin_lo
     w = np.clip(np.minimum(h - (skin_lo - 10), (skin_hi + 10) - h) / 10.0, 0, 1) * np.clip((sat - 0.12) / 0.15, 0, 1)
     k = bg_sat + (skin_sat - bg_sat) * w
     h2 = (h + skin_hue_shift * w) % 360
-    s2 = np.clip(sat * k, 0, 1); v = mx
+    s2 = np.clip(sat * k, 0, 1)
+    gain = 1 + (skin_gain - 1) * w  # darker face: <1
+    v = mx * gain
+    if skin_hl != 1.0:  # roll off skin highlights (shine) only
+        v = np.where(v > 0.6, 0.6 + (v - 0.6) * (1 + (skin_hl - 1) * w), v)
+    v = np.clip(v, 0, 1)
     c = v * s2; hp = h2 / 60.0; xx = c * (1 - np.abs(hp % 2 - 1)); m = v - c
     i = np.floor(hp).astype(np.int32) % 6
     z = np.zeros_like(c)
@@ -395,10 +402,14 @@ class Composer:
         m = self.matte(fi)
         if m is not None and box is not None:  # the matte must follow the same camera move as the footage
             m = m.resize((W, H), Image.BICUBIC, box=box)
+        plate = img.copy()  # the graded, palette-applied, B&W'd footage of THIS frame
         for L in [l for l in layers if l[0] == 'behind']:
             paste(img, *L[1:])
         if m is not None:
-            img.alpha_composite(m)
+            # the matte is only a SHAPE: the speaker's pixels come from this frame's plate, never from the matte PNG
+            # (the PNG holds the footage as it was when the matte was cut, e.g. with an older grade)
+            person = plate.copy(); person.putalpha(m.split()[3])
+            img.alpha_composite(person)
             for ol, x, y in outlines:
                 paste(img, ol, x, y, 0.85)
         for L in [l for l in layers if l[0] == 'front']:

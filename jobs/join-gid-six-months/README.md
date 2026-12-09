@@ -20,3 +20,9 @@ Source: `IMG_3276.MOV` (Drive folder 1V_umfiFCjnq8wH8AhVQvy4Q9RY4pmYS0, 4K60 HLG
 ## v3: skin matched to the user's reference still (2026-12-09)
 - Grade `soft_skin` (lower contrast: contrast 0.92, gentle curve) and palette `{skin_sat 0.55, skin_hue_shift −16, skin_soften 0.18,
   skin_lift 0.03, skin_hi 38}`. Reference skin: hue 4–5°, saturation 0.20–0.33. Ours: hue 27° / 0.71 raw → 10° / 0.34, texture kept.
+
+## v4 (2026-12-09)
+- Fixed a renderer bug: the speaker was composited from the matte PNGs (old grade), so v2/v3 grade and B&W never reached him.
+- Skin now matches the user's still, measured on the rendered file: hue ~3°, saturation 0.28–0.32 (reference 5° / 0.30), dimmer face,
+  low-key room (`lowkey_neutral` + palette). The speaker turns fully black and white in the B&W sections.
+- Music: the user's 129137.mp4 audio (music only, 42 s) from 0:00 under the whole video, fading over the logo.
