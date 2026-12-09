@@ -1,0 +1,444 @@
+{
+ "_comment": "JOIN GID 'six months' clip from IMG_3276 (4K60 HLG). One segment 1.85-18.0 (speech 2.0-17.8; pre-roll and the seat shift at the end removed). Same treatment as 'Sales done right': natural_lowkey, key words #1A2421 behind the speaker, B&W on the hook, colour on SIX MONTHS, no HUD, no duplicate white words, text SFX, user's bgm_new with its 40 s hit on the logo cut. Word times: sherpa-onnx.",
+ "segments": [
+  {
+   "src": "src/IMG_3276.MOV",
+   "in": 1.85,
+   "out": 18.0
+  }
+ ],
+ "out": "join_gid_six_months_1080x566.mp4",
+ "size": [
+  1080,
+  566
+ ],
+ "fps": 30,
+ "hdr_tonemap": true,
+ "grade": "natural_lowkey",
+ "voice_fx": "clean",
+ "handle": "@joingid",
+ "title": "JOIN GID",
+ "accent": [
+  26,
+  36,
+  33
+ ],
+ "matte_dir": "work/matte",
+ "letterbox_open": {
+  "dur": 1.1
+ },
+ "hud": {
+  "enabled": false
+ },
+ "title_card": null,
+ "end_clip": {
+  "src": "join-cid-logo-end.mp4",
+  "fit": "contain"
+ },
+ "auto_tail_sfx": true,
+ "music": {
+  "src": "bgm_new.wav",
+  "start": 23.85,
+  "gain_db": -9,
+  "duck_db": 12,
+  "fade_in": 1.0,
+  "fade_out": 2.5
+ },
+ "events": [
+  {
+   "type": "bw",
+   "t": 0.0,
+   "end": 5.0,
+   "fade_in": 0.0,
+   "fade_out": 0.12,
+   "contrast": 1.15
+  },
+  {
+   "type": "zoom",
+   "t": 0,
+   "end": 1.55,
+   "to": 1.34,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.3
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 0.1,
+   "end": 1.55,
+   "x": 0.03,
+   "y": 0.58,
+   "words": [
+    [
+     "People",
+     0.15
+    ],
+    [
+     "really",
+     0.79
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "UNDERESTIMATE",
+   "t": 1.55,
+   "end": 2.75
+  },
+  {
+   "type": "zoom",
+   "t": 1.55,
+   "end": 2.75,
+   "to": 1.42,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.34,
+   "ramp": 0.15
+  },
+  {
+   "type": "zoom",
+   "t": 2.75,
+   "end": 5.0,
+   "to": 1.4,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.36
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 2.75,
+   "end": 3.99,
+   "x": 0.03,
+   "y": 0.58,
+   "words": [
+    [
+     "how",
+     2.75
+    ],
+    [
+     "much",
+     3.11
+    ],
+    [
+     "they can",
+     3.43
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "TURN AROUND",
+   "t": 3.99,
+   "end": 4.59
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 4.0,
+   "end": 4.59,
+   "x": 0.66,
+   "y": 0.32,
+   "words": [
+    [
+     "turn around",
+     3.99
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 4.59,
+   "end": 5.0,
+   "x": 0.66,
+   "y": 0.32,
+   "words": [
+    [
+     "their life",
+     4.59
+    ],
+    [
+     "in",
+     4.99
+    ]
+   ]
+  },
+  {
+   "type": "flash",
+   "t": 5.0,
+   "end": 5.25,
+   "peak": 0.85
+  },
+  {
+   "type": "shake",
+   "t": 5.0,
+   "end": 5.35,
+   "px": 8
+  },
+  {
+   "type": "red_word",
+   "text": "SIX MONTHS",
+   "t": 5.0,
+   "end": 6.3
+  },
+  {
+   "type": "zoom",
+   "t": 5.0,
+   "end": 6.3,
+   "to": 1.36,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.45,
+   "ramp": 0.3
+  },
+  {
+   "type": "zoom",
+   "t": 6.3,
+   "end": 9.95,
+   "to": 1.38,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.32
+  },
+  {
+   "type": "stack",
+   "t": 6.3,
+   "end": 10.4,
+   "x": 0.62,
+   "y": 0.12,
+   "size": 0.06,
+   "line_gap": 1.25,
+   "shadow": true,
+   "lines": [
+    [
+     [
+      "Focusing",
+      "script",
+      6.31
+     ]
+    ],
+    [
+     [
+      "on something,",
+      "caps",
+      7.07,
+      0.02
+     ]
+    ],
+    [
+     [
+      "just being",
+      "script",
+      7.79
+     ],
+     [
+      "focused",
+      "caps",
+      8.43
+     ]
+    ],
+    [
+     [
+      "on that",
+      "script",
+      8.99
+     ],
+     [
+      "thing,",
+      "caps",
+      9.71
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 10.45,
+   "end": 11.99,
+   "x": 0.66,
+   "y": 0.32,
+   "words": [
+    [
+     "can",
+     10.55
+    ],
+    [
+     "change",
+     11.11
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "EVERYTHING",
+   "t": 11.99,
+   "end": 12.63
+  },
+  {
+   "type": "zoom",
+   "t": 11.99,
+   "end": 12.63,
+   "to": 1.44,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.34,
+   "ramp": 0.15
+  },
+  {
+   "type": "shake",
+   "t": 11.99,
+   "end": 12.25,
+   "px": 6
+  },
+  {
+   "type": "script_word",
+   "text": "in six months.",
+   "t": 12.63,
+   "end": 13.9,
+   "x": 0.24,
+   "y": 0.55,
+   "size": 0.2
+  },
+  {
+   "type": "zoom",
+   "t": 12.63,
+   "end": 13.9,
+   "to": 1.34,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.42,
+   "ramp": 0.3
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 13.9,
+   "end": 14.79,
+   "x": 0.03,
+   "y": 0.58,
+   "words": [
+    [
+     "Like,",
+     13.91
+    ],
+    [
+     "you get",
+     14.27
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "AHEAD",
+   "t": 14.79,
+   "end": 15.51
+  },
+  {
+   "type": "zoom",
+   "t": 14.79,
+   "end": 15.51,
+   "to": 1.44,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.34,
+   "ramp": 0.15
+  },
+  {
+   "type": "red_word",
+   "text": "OF EVERYONE",
+   "t": 15.51,
+   "end": 16.15
+  },
+  {
+   "type": "zoom",
+   "t": 15.51,
+   "end": 16.15,
+   "to": 1.5,
+   "cx": 0.46,
+   "cy": 0.3,
+   "from": 1.44,
+   "ramp": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "t": 1.55,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 3.99,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 5.0,
+   "gain_db": -9
+  },
+  {
+   "kind": "whoosh",
+   "t": 5.0,
+   "gain_db": -14
+  },
+  {
+   "kind": "pop",
+   "t": 6.31,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 7.07,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 7.79,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 8.43,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 8.99,
+   "gain_db": -16
+  },
+  {
+   "kind": "pop",
+   "t": 9.71,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 11.99,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 12.63,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 14.79,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 15.51,
+   "gain_db": -14
+  }
+ ]
+}
