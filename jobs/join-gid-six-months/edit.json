@@ -14,7 +14,7 @@
  ],
  "fps": 30,
  "hdr_tonemap": true,
- "grade": "soft_filmic",
+ "grade": "soft_skin",
  "voice_fx": "clean",
  "handle": "@joingid",
  "title": "JOIN GID",
@@ -465,7 +465,10 @@
  ],
  "palette": {
   "bg_sat": 0.35,
-  "skin_sat": 0.8,
-  "skin_hue_shift": -6.0
+  "skin_sat": 0.55,
+  "skin_hue_shift": -16,
+  "skin_soften": 0.18,
+  "skin_lift": 0.03,
+  "skin_hi": 38
  }
 }

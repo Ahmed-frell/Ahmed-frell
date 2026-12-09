@@ -16,3 +16,7 @@ Source: `IMG_3276.MOV` (Drive folder 1V_umfiFCjnq8wH8AhVQvy4Q9RY4pmYS0, 4K60 HLG
   `soft_filmic` tone. Measured: TV saturation 0.46→0.12, skin hue 27°→20°.
 - B&W comes and goes on the two crucial lines: the hook (0–5.0) and "Focusing on something, just being focused on that thing" (6.3–10.45).
   Colour snaps back on SIX MONTHS and "can change EVERYTHING".
+
+## v3: skin matched to the user's reference still (2026-12-09)
+- Grade `soft_skin` (lower contrast: contrast 0.92, gentle curve) and palette `{skin_sat 0.55, skin_hue_shift −16, skin_soften 0.18,
+  skin_lift 0.03, skin_hi 38}`. Reference skin: hue 4–5°, saturation 0.20–0.33. Ours: hue 27° / 0.71 raw → 10° / 0.34, texture kept.
