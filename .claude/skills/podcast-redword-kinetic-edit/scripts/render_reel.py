@@ -159,6 +159,8 @@ GRADES = {
     # Soft, natural, low-key "cinema portrait" look (user reference 2026-11-28): low contrast, peach-red skin (hue ~10),
     # muted cool room falling off into a vignette. Measured: median luma ~48, skin hue 10-12, sat ~0.56.
     'natural_lowkey': "eq=contrast=0.9:brightness=-0.03:saturation=0.8:gamma=0.95,colorbalance=rs=0.02:gs=-0.02:bs=0.03:rm=0.06:gm=-0.04:bm=0.0:rh=0.02:gh=-0.02:bh=0.0,hue=h=-6,curves=all=\'0/0.03 0.3/0.24 0.7/0.62 1/0.84\',vignette=PI/3.2",
+    # Neutral soft filmic tone, no colour shift. Pair it with the Python 'palette' (minimal colour, skin protected).
+    'soft_filmic': "eq=contrast=0.95:gamma=0.97,curves=all='0/0.04 0.25/0.23 0.7/0.69 1/0.95',vignette=PI/4.5",
     # Same warm look, one stop lighter: for wide or dimmer takes where reference_moody crushes the speaker.
     'reference_moody_light': "eq=contrast=1.08:saturation=1.05:gamma=1.0,"
                              "colorbalance=rs=0.03:gs=-0.01:bs=-0.05:rm=0.10:gm=0.0:bm=-0.10:rh=0.05:gh=0.0:bh=-0.08,"
@@ -189,6 +191,25 @@ def build_aroll(cfg, base, W, H, fps):
     run(['ffmpeg', '-y', '-v', 'error', *args, '-filter_complex', ''.join(fc), '-map', '[v]', '-map', '[a]',
          '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-c:a', 'pcm_s16le', out.replace('.mp4', '.mov')])
     return out.replace('.mp4', '.mov')
+
+
+def minimal_palette(rgb, bg_sat=0.35, skin_sat=0.8, skin_hue_shift=-6.0, skin_lo=5.0, skin_hi=45.0):
+    """Muted 'minimal colour' look that protects skin: every hue is desaturated to bg_sat, skin hues (about 5-45 deg) keep
+    skin_sat and are nudged skin_hue_shift degrees (negative = from orange toward rose). Smooth 10-degree feather."""
+    x = rgb.astype(np.float32) / 255.0
+    mx = x.max(2); mn = x.min(2); d = mx - mn + 1e-6
+    r, g, b = x[..., 0], x[..., 1], x[..., 2]
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60.0
+    sat = np.where(mx > 0, d / (mx + 1e-6), 0)
+    w = np.clip(np.minimum(h - (skin_lo - 10), (skin_hi + 10) - h) / 10.0, 0, 1) * np.clip((sat - 0.12) / 0.15, 0, 1)
+    k = bg_sat + (skin_sat - bg_sat) * w
+    h2 = (h + skin_hue_shift * w) % 360
+    s2 = np.clip(sat * k, 0, 1); v = mx
+    c = v * s2; hp = h2 / 60.0; xx = c * (1 - np.abs(hp % 2 - 1)); m = v - c
+    i = np.floor(hp).astype(np.int32) % 6
+    z = np.zeros_like(c)
+    rr = np.choose(i, [c, xx, z, z, xx, c]); gg = np.choose(i, [xx, c, c, xx, z, z]); bb = np.choose(i, [z, z, xx, c, c, xx])
+    return (np.stack([rr + m, gg + m, bb + m], 2) * 255).clip(0, 255).astype(np.uint8)
 
 
 class Composer:
@@ -331,6 +352,8 @@ class Composer:
 
     def frame(self, fr, fi):
         W, H, fps = self.W, self.H, self.fps; t = fi / fps
+        if self.cfg.get('palette'):  # minimal colour, skin protected
+            fr = minimal_palette(fr, **self.cfg['palette'])
         img = Image.fromarray(fr, 'RGB')
         z = self.zoom(t); box = None
         if z is not None:

@@ -1,5 +1,5 @@
 {
- "_comment": "JOIN GID 'six months' clip from IMG_3276 (4K60 HLG). One segment 1.85-18.0 (speech 2.0-17.8; pre-roll and the seat shift at the end removed). Same treatment as 'Sales done right': natural_lowkey, key words #1A2421 behind the speaker, B&W on the hook, colour on SIX MONTHS, no HUD, no duplicate white words, text SFX, user's bgm_new with its 40 s hit on the logo cut. Word times: sherpa-onnx.",
+ "_comment": "JOIN GID 'six months': original skill look (zip of 2026-11-28): reference red #D70C12 key words, tracking HUD, letterbox, grunge JOIN GID title card with whoosh-impact, then the JOIN logo. Minimal-colour palette with skin protected, soft_filmic tone, B&W on the hook and on the focus stack. Cut 1.85-18.0 of IMG_3276.",
  "segments": [
   {
    "src": "src/IMG_3276.MOV",
@@ -14,23 +14,24 @@
  ],
  "fps": 30,
  "hdr_tonemap": true,
- "grade": "natural_lowkey",
+ "grade": "soft_filmic",
  "voice_fx": "clean",
  "handle": "@joingid",
  "title": "JOIN GID",
- "accent": [
-  26,
-  36,
-  33
- ],
  "matte_dir": "work/matte",
  "letterbox_open": {
   "dur": 1.1
  },
  "hud": {
-  "enabled": false
+  "enabled": true,
+  "params": {
+   "seed": 11,
+   "n": 5
+  }
  },
- "title_card": null,
+ "title_card": {
+  "dur": 2.4
+ },
  "end_clip": {
   "src": "join-cid-logo-end.mp4",
   "fit": "contain"
@@ -45,14 +46,6 @@
   "fade_out": 2.5
  },
  "events": [
-  {
-   "type": "bw",
-   "t": 0.0,
-   "end": 5.0,
-   "fade_in": 0.0,
-   "fade_out": 0.12,
-   "contrast": 1.15
-  },
   {
    "type": "zoom",
    "t": 0,
@@ -236,11 +229,14 @@
       "just being",
       "script",
       7.79
-     ],
+     ]
+    ],
+    [
      [
       "focused",
       "caps",
-      8.43
+      8.43,
+      0.03
      ]
     ],
     [
@@ -367,6 +363,22 @@
    "cy": 0.3,
    "from": 1.44,
    "ramp": 0.6
+  },
+  {
+   "type": "bw",
+   "t": 0.0,
+   "end": 5.0,
+   "fade_in": 0.0,
+   "fade_out": 0.12,
+   "contrast": 1.15
+  },
+  {
+   "type": "bw",
+   "t": 6.3,
+   "end": 10.45,
+   "fade_in": 0.25,
+   "fade_out": 0.15,
+   "contrast": 1.15
   }
  ],
  "sfx": [
@@ -439,6 +451,21 @@
    "kind": "whoosh",
    "t": 15.51,
    "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 6.35,
+   "gain_db": -18
+  },
+  {
+   "kind": "whoosh",
+   "t": 10.4,
+   "gain_db": -18
   }
- ]
+ ],
+ "palette": {
+  "bg_sat": 0.35,
+  "skin_sat": 0.8,
+  "skin_hue_shift": -6.0
+ }
 }
