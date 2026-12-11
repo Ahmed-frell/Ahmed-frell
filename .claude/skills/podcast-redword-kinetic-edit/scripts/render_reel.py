@@ -107,11 +107,14 @@ def ig_glyph(size, colour='white', grad_t=0.0):
 
 class Hud:
     """Tracking-data overlay: drifting points with 'x: y:' readouts, dotted links, thin red boxes."""
-    def __init__(self, W, H, seed=3, n=5):
+    def __init__(self, W, H, seed=3, n=5, region=None):
+        # region [x0, x1, y0, y1] (fractions): keep the overlay in empty space, off the speaker's face
         self.W, self.H, self.n = W, H, n
+        x0, x1, y0, y1 = region or [0.45, 0.85, 0.08, 0.95]
         rnd = random.Random(seed)
-        self.pts = [(rnd.uniform(0.45, 0.85), rnd.uniform(0.08, 0.95), rnd.uniform(0, 6.28), rnd.uniform(0.3, 0.9)) for _ in range(n)]
-        self.boxes = [(rnd.uniform(0.45, 0.7), rnd.uniform(0.3, 0.7), rnd.uniform(0.12, 0.22), rnd.uniform(0.08, 0.16), rnd.uniform(0, 6.28)) for _ in range(2)]
+        self.pts = [(rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(0, 6.28), rnd.uniform(0.3, 0.9)) for _ in range(n)]
+        bw_, bh_ = min(0.18, (x1 - x0) * 0.5), min(0.13, (y1 - y0) * 0.3)
+        self.boxes = [(rnd.uniform(x0, max(x0, x1 - bw_)), rnd.uniform(y0 + 0.1 * (y1 - y0), max(y0, y1 - bh_ - 0.05)), bw_, bh_, rnd.uniform(0, 6.28)) for _ in range(2)]
 
     def draw(self, img, t, alpha=1.0):
         W, H = self.W, self.H

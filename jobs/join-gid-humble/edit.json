@@ -1,5 +1,5 @@
 {
- "_comment": "JOIN GID 'humble / arrogant' clip from IMG_3267 (4K60 HLG). Cuts: 1.55-11.25 | 12.25-14.65 (1.4 s pause tightened; pre-roll and tail removed). Same treatment as 'Six months' v4: reference red key words behind the speaker, tracking HUD, letterbox, lowkey_neutral grade + skin palette matched to the user's still, B&W on the setup with colour snapping on ARROGANT, JOIN GID title card, then the JOIN logo, user's 129137 music. Word times: sherpa-onnx.",
+ "_comment": "JOIN GID 'humble / arrogant' clip from IMG_3267 (4K60 HLG). Cuts: 1.55-11.25 | 12.25-14.65 (1.4 s pause tightened; pre-roll and tail removed). Same treatment as 'Six months' v4: reference red key words behind the speaker, tracking HUD, letterbox, lowkey_neutral grade + skin palette matched to the user's still, B&W on the setup with colour snapping on ARROGANT, JOIN GID title card, then the JOIN logo, user's 129137 music. Word times: sherpa-onnx. v2: title card removed; HUD kept to the empty left area (off the face); raw grade with +12% saturation only (palette/grade removed, HDR tonemap kept, B&W kept); music = FUNK POWER (extra slowed) audio from the user's upload, from 0:01.",
  "segments": [
   {
    "src": "src/IMG_3267.MOV",
@@ -19,16 +19,7 @@
  ],
  "fps": 30,
  "hdr_tonemap": true,
- "grade": "lowkey_neutral",
- "palette": {
-  "bg_sat": 0.28,
-  "skin_sat": 0.33,
-  "skin_hue_shift": -19,
-  "skin_soften": 0.04,
-  "skin_gain": 0.9,
-  "skin_hl": 0.7,
-  "skin_hi": 40
- },
+ "grade": "eq=saturation=1.12",
  "voice_fx": "clean",
  "handle": "@joingid",
  "title": "JOIN GID",
@@ -40,23 +31,27 @@
   "enabled": true,
   "params": {
    "seed": 17,
-   "n": 5
+   "n": 5,
+   "region": [
+    0.04,
+    0.36,
+    0.14,
+    0.9
+   ]
   }
  },
- "title_card": {
-  "dur": 2.4
- },
+ "title_card": null,
  "end_clip": {
   "src": "join-cid-logo-end.mp4",
   "fit": "contain"
  },
  "auto_tail_sfx": true,
  "music": {
-  "src": "bgm_129137.wav",
-  "start": 0.0,
-  "gain_db": -9,
+  "src": "bgm_funk_power.wav",
+  "start": 1.0,
+  "gain_db": -22,
   "duck_db": 12,
-  "fade_in": 0.8,
+  "fade_in": 0.5,
   "fade_out": 3.0
  },
  "events": [
