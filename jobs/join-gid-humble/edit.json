@@ -1,0 +1,422 @@
+{
+ "_comment": "JOIN GID 'humble / arrogant' clip from IMG_3267 (4K60 HLG). Cuts: 1.55-11.25 | 12.25-14.65 (1.4 s pause tightened; pre-roll and tail removed). Same treatment as 'Six months' v4: reference red key words behind the speaker, tracking HUD, letterbox, lowkey_neutral grade + skin palette matched to the user's still, B&W on the setup with colour snapping on ARROGANT, JOIN GID title card, then the JOIN logo, user's 129137 music. Word times: sherpa-onnx.",
+ "segments": [
+  {
+   "src": "src/IMG_3267.MOV",
+   "in": 1.55,
+   "out": 11.25
+  },
+  {
+   "src": "src/IMG_3267.MOV",
+   "in": 12.25,
+   "out": 14.65
+  }
+ ],
+ "out": "join_gid_humble_arrogant_1080x566.mp4",
+ "size": [
+  1080,
+  566
+ ],
+ "fps": 30,
+ "hdr_tonemap": true,
+ "grade": "lowkey_neutral",
+ "palette": {
+  "bg_sat": 0.28,
+  "skin_sat": 0.33,
+  "skin_hue_shift": -19,
+  "skin_soften": 0.04,
+  "skin_gain": 0.9,
+  "skin_hl": 0.7,
+  "skin_hi": 40
+ },
+ "voice_fx": "clean",
+ "handle": "@joingid",
+ "title": "JOIN GID",
+ "matte_dir": "work/matte",
+ "letterbox_open": {
+  "dur": 1.1
+ },
+ "hud": {
+  "enabled": true,
+  "params": {
+   "seed": 17,
+   "n": 5
+  }
+ },
+ "title_card": {
+  "dur": 2.4
+ },
+ "end_clip": {
+  "src": "join-cid-logo-end.mp4",
+  "fit": "contain"
+ },
+ "auto_tail_sfx": true,
+ "music": {
+  "src": "bgm_129137.wav",
+  "start": 0.0,
+  "gain_db": -9,
+  "duck_db": 12,
+  "fade_in": 0.8,
+  "fade_out": 3.0
+ },
+ "events": [
+  {
+   "type": "bw",
+   "t": 0.0,
+   "end": 7.25,
+   "fade_in": 0.0,
+   "fade_out": 0.1,
+   "contrast": 1.15
+  },
+  {
+   "type": "zoom",
+   "t": 0,
+   "end": 1.05,
+   "to": 1.36,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.32
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 0.05,
+   "end": 1.05,
+   "x": 0.03,
+   "y": 0.6,
+   "words": [
+    [
+     "You",
+     0.07
+    ],
+    [
+     "should",
+     0.21
+    ],
+    [
+     "be",
+     0.57
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "EXTREMELY",
+   "t": 1.05,
+   "end": 1.97
+  },
+  {
+   "type": "zoom",
+   "t": 1.05,
+   "end": 1.97,
+   "to": 1.42,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.36,
+   "ramp": 0.15
+  },
+  {
+   "type": "red_word",
+   "text": "HUMBLE",
+   "t": 1.97,
+   "end": 3.21
+  },
+  {
+   "type": "zoom",
+   "t": 1.97,
+   "end": 3.21,
+   "to": 1.5,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.42,
+   "ramp": 0.15
+  },
+  {
+   "type": "shake",
+   "t": 1.97,
+   "end": 2.25,
+   "px": 6
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 2.37,
+   "end": 3.21,
+   "x": 0.04,
+   "y": 0.32,
+   "words": [
+    [
+     "in the way",
+     2.37
+    ],
+    [
+     "you",
+     2.97
+    ]
+   ]
+  },
+  {
+   "type": "zoom",
+   "t": 3.21,
+   "end": 4.6,
+   "to": 1.36,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.4,
+   "ramp": 0.4
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 3.21,
+   "end": 4.6,
+   "x": 0.03,
+   "y": 0.6,
+   "words": [
+    [
+     "treat",
+     3.21
+    ],
+    [
+     "the",
+     3.53
+    ],
+    [
+     "people,",
+     3.73
+    ]
+   ]
+  },
+  {
+   "type": "zoom",
+   "t": 4.6,
+   "end": 7.25,
+   "to": 1.4,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.34
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 4.6,
+   "end": 6.05,
+   "x": 0.03,
+   "y": 0.6,
+   "words": [
+    [
+     "and",
+     4.61
+    ],
+    [
+     "you",
+     5.05
+    ],
+    [
+     "should",
+     5.29
+    ],
+    [
+     "be",
+     5.57
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "EXTREMELY",
+   "t": 6.05,
+   "end": 7.25
+  },
+  {
+   "type": "zoom",
+   "t": 6.05,
+   "end": 7.25,
+   "to": 1.46,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.4,
+   "ramp": 0.15
+  },
+  {
+   "type": "flash",
+   "t": 7.25,
+   "end": 7.5,
+   "peak": 0.9
+  },
+  {
+   "type": "shake",
+   "t": 7.25,
+   "end": 7.6,
+   "px": 10
+  },
+  {
+   "type": "red_word",
+   "text": "ARROGANT",
+   "t": 7.25,
+   "end": 8.65
+  },
+  {
+   "type": "zoom",
+   "t": 7.25,
+   "end": 8.65,
+   "to": 1.42,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.5,
+   "ramp": 0.3
+  },
+  {
+   "type": "caption",
+   "style": "side",
+   "size": 0.065,
+   "t": 7.97,
+   "end": 8.65,
+   "x": 0.04,
+   "y": 0.32,
+   "words": [
+    [
+     "in the way",
+     7.97
+    ],
+    [
+     "you",
+     8.65
+    ]
+   ]
+  },
+  {
+   "type": "script_word",
+   "text": "believe in yourself.",
+   "t": 8.65,
+   "end": 9.7,
+   "x": 0.24,
+   "y": 0.55,
+   "size": 0.165
+  },
+  {
+   "type": "zoom",
+   "t": 8.65,
+   "end": 9.7,
+   "to": 1.44,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.38
+  },
+  {
+   "type": "zoom",
+   "t": 9.7,
+   "end": 10.53,
+   "to": 1.32,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.3,
+   "ramp": 0.01
+  },
+  {
+   "type": "caption",
+   "style": "line",
+   "size": 0.055,
+   "t": 9.7,
+   "end": 10.53,
+   "x": 0.03,
+   "y": 0.6,
+   "words": [
+    [
+     "It",
+     9.89
+    ],
+    [
+     "just",
+     10.17
+    ]
+   ]
+  },
+  {
+   "type": "red_word",
+   "text": "HELPS",
+   "t": 10.53,
+   "end": 11.45
+  },
+  {
+   "type": "zoom",
+   "t": 10.53,
+   "end": 11.45,
+   "to": 1.42,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.32,
+   "ramp": 0.15
+  },
+  {
+   "type": "zoom",
+   "t": 11.45,
+   "end": 12.1,
+   "to": 1.3,
+   "cx": 0.6,
+   "cy": 0.33,
+   "from": 1.36,
+   "ramp": 0.3
+  },
+  {
+   "type": "caption",
+   "style": "center",
+   "t": 11.45,
+   "end": 12.1,
+   "y": 0.78,
+   "size": 0.08,
+   "words": [
+    [
+     "Absolutely.",
+     11.49
+    ]
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "whoosh",
+   "t": 1.05,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 1.97,
+   "gain_db": -14
+  },
+  {
+   "kind": "whoosh",
+   "t": 6.05,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 7.25,
+   "gain_db": -9
+  },
+  {
+   "kind": "whoosh",
+   "t": 7.25,
+   "gain_db": -14
+  },
+  {
+   "kind": "flash_hit",
+   "t": 8.65,
+   "gain_db": -16
+  },
+  {
+   "kind": "whoosh",
+   "t": 10.53,
+   "gain_db": -14
+  },
+  {
+   "kind": "pop",
+   "t": 11.49,
+   "gain_db": -16
+  }
+ ]
+}
