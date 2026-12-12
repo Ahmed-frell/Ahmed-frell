@@ -1,0 +1,32 @@
+{
+  "_comment": "Defaults. Override any key in <data_dir>/config.json (mm doctor prints the path). Never put API keys here: use env vars FREESOUND_API_KEY / JAMENDO_CLIENT_ID or proxy-injected credentials.",
+  "require_commercial": true,
+  "sources": ["openverse", "freesound", "jamendo"],
+  "local_dirs": ["~/Music", "~/Downloads"],
+  "cache_dir": "",
+  "data_dir": "",
+  "freesound_proxy_auth": false,
+  "mix": {
+    "music_gain_db": -16,
+    "duck_db": 10,
+    "fade_in": 0.8,
+    "fade_out": 2.5,
+    "crossfade": 2.0,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "loud_track_threshold_db": -12
+  },
+  "permitted_download_hosts": [
+    "api.openverse.org", "openverse.org",
+    "cdn.freesound.org", "freesound.org",
+    "prod-1.storage.jamendo.com", "storage.jamendo.com", "mp3d.jamendo.com", "mp3l.jamendo.com", "jamendo.com",
+    "upload.wikimedia.org",
+    "ccmixter.org", "dig.ccmixter.org",
+    "archive.org"
+  ],
+  "blocked_hosts": [
+    "youtube.com", "youtu.be", "googlevideo.com", "spotify.com", "scdn.co", "music.apple.com", "itunes.apple.com",
+    "soundcloud.com", "sndcdn.com", "tiktok.com", "instagram.com", "cdninstagram.com", "facebook.com", "fbcdn.net",
+    "shazam.com", "gaana.com", "jiosaavn.com", "saavncdn.com", "wynk.in", "vidssave.com", "y2mate.com", "savefrom.net"
+  ]
+}

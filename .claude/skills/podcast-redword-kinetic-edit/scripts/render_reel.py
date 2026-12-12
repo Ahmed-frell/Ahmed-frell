@@ -454,6 +454,19 @@ class Composer:
         return np.asarray(img.convert('RGB'))
 
 
+def _duck_level_sc(aroll, duck_db):
+    """Calibrated sidechain gain so the music really drops ~duck_db under speech (same calibration as the music-manager skill,
+    2026-12-12: the old threshold/ratio settings only ducked ~3 dB). Speech level = loudest 40% of active 50 ms frames."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', aroll, '-vn', '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'], capture_output=True).stdout
+    y = np.frombuffer(raw, np.float32)
+    if duck_db <= 0 or len(y) < 400:
+        return 0.05
+    w = 400; n = len(y) // w; db = 10 * np.log10((y[:n * w].reshape(n, w) ** 2).mean(1) + 1e-12)
+    act = db[db > max(db.max() - 30, -75)]
+    speech = float(np.mean(np.sort(act)[-max(1, int(len(act) * 0.4)):])) if len(act) else -41.0
+    return float(np.clip(2 ** ((duck_db + 0.7 + 3.9) / 5.8) * 10 ** ((-41.0 - speech) / 20), 0.05, 64))  # +0.7: measured in this renderer
+
+
 def synth_sfx(cues, total, sr=48000):
     """Original synthetic SFX. cues: list of {kind, t, gain_db}. Kinds: whoosh_impact, sub_boom, tick."""
     out = np.zeros(int(total * sr) + sr, np.float32); rng = np.random.default_rng(7)
@@ -552,7 +565,8 @@ def main():
         # music sits at gain_db; while the speaker talks it is pulled down a further ~duck_db (sidechain on the dialogue)
         m_fc = (f'[3:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},asetpts=PTS-STARTPTS,'
                 f'adelay={int(mdelay * 1000)}:all=1,volume={g}dB,afade=t=in:st={mdelay:.3f}:d={music.get("fade_in", 0.6)},afade=t=out:st={max(0, total - fo):.3f}:d={fo}[m0];'
-                f'[d]asplit=2[d][sc];[m0][sc]sidechaincompress=threshold=0.03:ratio={max(2, duck)}:attack=15:release=350[m];')
+                f'[d]asplit=2[d][sc0];[sc0]highpass=f=150,lowpass=f=6000[sc];'
+                f'[m0][sc]sidechaincompress=threshold=0.012:ratio=20:attack=10:release=350:knee=2:level_sc={_duck_level_sc(aroll, duck):.2f}[m];')
     mix = '[d][2:a][m]amix=inputs=3:normalize=0' if music else '[d][2:a]amix=inputs=2:normalize=0'
     run(['ffmpeg', '-y', '-v', 'error', '-i', silent, *dec_args, '-i', aroll, '-i', sfx_wav, *m_in, '-filter_complex',
          f'[1:a]apad,atrim=0:{total:.3f}[d];' + m_fc + f'{mix},loudnorm=I=-14:TP=-1:LRA=11[a]',

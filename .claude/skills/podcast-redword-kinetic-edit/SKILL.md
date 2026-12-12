@@ -67,6 +67,9 @@ Read first:
    - Soft, natural skin (user still, 2026-12-09): grade `soft_skin` plus palette
      `{"bg_sat":0.35,"skin_sat":0.55,"skin_hue_shift":-16,"skin_soften":0.18,"skin_lift":0.03,"skin_hi":38}`. This gives a rose-beige
      face (hue ~10°, saturation ~0.34) from orange iPhone skin. A higher soften or lift looks hazy and blurs texture, so don't.
+   - **Music requests go through the `music-manager` skill** (search with licence checks → download/cache → optional beat sync). Put the
+     cached file in this renderer's `music` block (`mm.py mix --emit render-reel` / `sync --emit render-reel` prints it) and copy the credit
+     line into the job README. Ducking here is calibrated (2026-12-12): `duck_db` 10 really drops the music ~10 dB under speech.
    - `sfx`: extra cues `{kind: whoosh_impact|sub_boom|tick, t, gain_db}`. The tail cues are added automatically.
 5. **Matte (for text behind the speaker):** run `scripts/fg_matte.py u2net_human_seg.onnx work/aroll.mov work/matte 30 5.9-11.6 ...`
    over the red-word and behind-caption spans, then set `"matte_dir": "work/matte"`. Without a matte, red words render in front.
