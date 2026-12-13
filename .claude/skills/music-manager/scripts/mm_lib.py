@@ -113,6 +113,13 @@ def parse_request(text):
         req['kind'] = 'sfx'
     words = [t for t in toks if t not in {'add', 'use', 'put', 'want', 'need', 'some', 'background', 'for', 'video', 'reel', 'under', 'with', 'like', 'in',
                                            'my', 'this', 'please', 'give', 'me', 'find', 'download', 'play', 'sound', 'sounds', 'effect', 'effects', 'sfx', 'as'}]
+    if not req['title'] and req['kind'] == 'music' and not req['link']:
+        # an unquoted name ("FUNK TAKA (SLOWED)", "kesariya arijit") has words that are not genres/moods: treat it as a song title
+        style = GENRES | MOODS | {'slowed', 'reverb', 'remix', 'sped', 'up', 'version', 'extended', 'instrumental', 'free', 'royalty', 'copyright', 'no',
+                                  'intro', 'outro', 'reel', 'reels', 'short', 'shorts', 'loop', 'type', 'vibe', 'vibes', 'trending', 'viral'}
+        if [w for w in words if w not in style and not w.isdigit()]:
+            t = re.sub(r'(?i)^\s*(?:please\s+)?(?:add|use|put|play|find|get|download|search(?:\s+for)?)?\s*(?:the|a)?\s*(?:song|track|music|bgm)?\s*[:\-]?\s*', '', text)
+            req['title'] = re.sub(r'(?i)\s+(?:as|for|in|under|on|into)\s+(?:the\s+|my\s+|a\s+)?(?:bgm|background(?:\s+music)?|music|video|reel|edit).*$', '', t).strip(' .')
     req['query'] = ' '.join(([req['title'], req['artist']] if req['title'] else words)).strip() or ' '.join(words)
     return req
 

@@ -381,6 +381,17 @@ class Composer:
             x0 = min(max(cx * W - cw / 2, 0), W - cw); y0 = min(max(cy * H - ch / 2, 0), H - ch)
             box = (x0, y0, x0 + cw, y0 + ch)
             img = img.resize((W, H), Image.BICUBIC, box=box)
+        gl = self.cfg.get('glow')  # soft bloom: blurred highlights screened back in, plus a little extra colour; not a grade
+        if gl:
+            from PIL import ImageEnhance
+            thr = int(255 * gl.get('threshold', 0.55)); hi = img.convert('L').point(lambda v: 0 if v < thr else int((v - thr) * 255 / (255 - thr)))
+            bloom = Image.composite(img, Image.new('RGB', img.size, (0, 0, 0)), hi).filter(ImageFilter.GaussianBlur(gl.get('radius', 12)))
+            bloom = bloom.point(lambda v: int(v * gl.get('amount', 0.4)))
+            img = ImageChops.screen(img, bloom)
+            soft = img.filter(ImageFilter.GaussianBlur(gl.get('soften_radius', 1.4)))  # gentle overall smoothness
+            img = Image.blend(img, soft, gl.get('soften', 0.25))
+            if gl.get('saturation', 1.0) != 1.0:
+                img = ImageEnhance.Color(img).enhance(gl['saturation'])
         for e in self.active(t, ['shake']):  # decaying camera shake (footage only)
             k = 1 - (t - e['t']) / (e['end'] - e['t']); amp = e.get('px', 8) * k
             dx = amp * math.sin(t * 90); dy = amp * math.cos(t * 77)
