@@ -1,0 +1,40 @@
+{
+ "video_in": "/home/user/Ahmed-frell/jobs/join-gid-confident/work/confident_nomusic.mp4",
+ "video_out": "/home/user/Ahmed-frell/jobs/join-gid-confident/join_gid_confident_funk_taka_1080x566.mp4",
+ "music": [
+  {
+   "source": "user upload (screen recording of a music app preview)",
+   "id": "72591faf4f715354",
+   "title": "FUNK TAKA (SLOWED)",
+   "artist": "ICEDMANE & DYSMANE",
+   "license": {
+    "code": "user-licensed",
+    "label": "Rights asserted by user",
+    "commercial_ok": null,
+    "modify_ok": true,
+    "attribution": false
+   },
+   "license_url": "",
+   "landing_url": "",
+   "attribution": "\"FUNK TAKA (SLOWED)\" by ICEDMANE & DYSMANE (user upload (screen recording of a music app preview)) — Rights asserted by user",
+   "rights_note": "Supplied by the user on 2026-12-13 for the JOIN GID 'Confident' reel. Commercial recording: the user is responsible for the right to use it; Instagram may mute or flag it."
+  }
+ ],
+ "settings": {
+  "start": 1.314,
+  "delay": 0.0,
+  "gain_db": -16,
+  "auto_trim_db": [
+   -0.04043755335339583
+  ],
+  "duck_db": 10,
+  "fade_in": 0.6,
+  "fade_out": 2.0,
+  "duck_level_sc": 0.2714957374615895,
+  "speech_db": -10.57542610168457
+ },
+ "loudness": {
+  "integrated_lufs": -14.7,
+  "true_peak_db": -0.9
+ }
+}

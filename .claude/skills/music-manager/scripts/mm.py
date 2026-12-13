@@ -223,7 +223,10 @@ def cmd_mix(a, cfg):
     for m in a.music:
         y, sr = _load_mono(m, 8000); import numpy as np
         r = 20 * math.log10(float(np.sqrt((y[int(start * sr):int((start + 30) * sr)] ** 2).mean())) + 1e-9)
-        auto.append(min(0.0, mx['loud_track_threshold_db'] - r - 6) if r > mx['loud_track_threshold_db'] else 0.0)
+        # level-match: at the default gain the bed sits near -22 dBFS before ducking, whatever the master's loudness;
+        # --gain moves it relative to that (e.g. --gain -12 = 4 dB louder than default, --gain -20 = 4 dB quieter)
+        target = -22.0 + (gain - mx['music_gain_db'])
+        auto.append(float(min(6.0, max(-30.0, target - (r + gain)))))
     inputs = ['-i', str(video)]
     for m in a.music: inputs += ['-ss', f'{start:.3f}', '-i', str(m)]
     fc = []; n = len(a.music)
